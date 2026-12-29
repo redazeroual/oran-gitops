@@ -1,0 +1,13 @@
+yaml
+amf:
+  services:
+    ngap:
+      type: NodePort
+      nodePorts:
+        ngap: 30412
+upf:
+  services:
+    gtpu:
+      type: NodePort
+      nodePorts:
+        gtpu: 32152
