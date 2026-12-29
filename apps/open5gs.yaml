@@ -1,0 +1,35 @@
+yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: gradiant-charts
+  namespace: argocd
+  labels:
+    argocd.argoproj.io/secret-type: repository
+stringData:
+  name: gradiant-charts
+  type: helm
+  url: registry-1.docker.io/gradiantcharts
+  enableOCI: "true"
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: open5gs
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: open5gs
+  sources:
+    - repoURL: registry-1.docker.io/gradiantcharts
+      chart: open5gs
+      targetRevision: 2.2.2
+      helm:
+        releaseName: open5gs
+        valueFiles:
+          - $values/open5gs/values.yaml
+    - repoURL: https://github.com/redazeroual/oran-gitops.git
+      targetRevision: main
+      ref: values
